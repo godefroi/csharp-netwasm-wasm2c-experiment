@@ -62,6 +62,18 @@ Rerun a step with `./run.ps1 bash steps/06-bench.sh`.
    - **Conclusion:** the Compact GC takes memory in fixed 1 MiB segments, apparently a new one per allocation kind, regardless of how little is live. A collect-before-grow mode wouldn't help. A configurable segment or growth size would.
    - **The failure isn't a managed exception:** a `catch (Exception)` around the whole body never runs, and it surfaces as a raw uncaught Wasm exception. The SDK has no heap-size or growth property; `NetWasmGarbageCollector` is the only GC setting.
 
+## License
+
+The files in this repo are MIT-licensed (see `LICENSE`). The tools the scripts
+download at build time keep their own licenses:
+- NetWasm compiler and tooling: NetWasm Community License
+- NetWasm runtime and CoreLib: MIT
+- NetWasm collectors: Apache-2.0
+- wabt/wasm2c: Apache-2.0
+- SIMDe: MIT
+
+None of that code, and none of the output generated from it, is committed here.
+
 ## Conclusions so far
 
 - **Viable on speed:** the chain produces code within a few percent of hand-written C for integer work. That's the opposite of NETMF's interpreter penalty.
