@@ -1,0 +1,20 @@
+########## max 8 pages (512 KiB)
+1
+  [cs] start  (linear memory now 256 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 6 pages (384 KiB)
+1
+  [cs] start  (linear memory now 256 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 5 pages (320 KiB)
+1
+  [cs] start  (linear memory now 256 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 4 pages (256 KiB)
+1
+  [cs] start  (linear memory now 256 KiB)
+  TRAP: Uncaught exception
+  (exit 2)

@@ -1,0 +1,71 @@
++ dotnet --version
+10.0.404
++ dotnet new install NetWasm.Templates@0.16.1
+The following template packages will be installed:
+   NetWasm.Templates@0.16.1
+
+Success: NetWasm.Templates@0.16.1 installed the following templates:
+Template Name                Short Name          Language  Tags                             
+---------------------------  ------------------  --------  ---------------------------------
+NetWasm Application          netwasm-app         [C#]      NetWasm/Wasm/Console             
+NetWasm Dual-Target Library  netwasm-lib         [C#]      NetWasm/Wasm/Library             
+NetWasm HTTP Service         netwasm-serverless  [C#]      NetWasm/Wasm/WASI/HTTP/Serverless
+
++ rm -rf /work/src/Hello
++ mkdir -p /work/src
++ cd /work/src
++ dotnet new netwasm-app -n Hello
+The template "NetWasm Application" was created successfully.
+
++ cd Hello
++ cat Hello.csproj
+<Project Sdk="NetWasm.Sdk/0.16.1">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>
++ cat Program.cs
+using System;
+
+Console.WriteLine(42);
++ dotnet publish -c Release -o publish/local
+  Determining projects to restore...
+  Restored /work/src/Hello/Hello.csproj (in 5.25 sec).
+  NetWasm: Compiling Hello.dll for wasm32...
+  NetWasm Compiler version 0.16.1 (f4426b7c)
+  Copyright (C) 2026 Zion Sati. All rights reserved.
+  
+  NetWasm: Loading managed metadata... (0.0s elapsed)
+  NetWasm: Preparing the entry point... (0.2s elapsed)
+  NetWasm: Analyzing the reachable program... (0.3s elapsed)
+  NetWasm: Computing managed layouts... (0.4s elapsed)
+  NetWasm: Computing GC root maps... (0.4s elapsed)
+  NetWasm: Emitting WebAssembly... (0.4s elapsed)
+  NetWasm: Recording compiler metrics... (0.4s elapsed)
+  NetWasm: Validating WebAssembly... (0.4s elapsed)
+  NetWasm: Generating the interop manifest... (0.4s elapsed)
+  NetWasm: Finalizing compilation... (0.4s elapsed)
+  NetWasm: Managed compilation completed. (0.4s elapsed)
+  NetWasm: Wrote /work/src/Hello/bin/Release/net10.0-netwasm/Hello.core.wasm.
+  NetWasm: Optimizing the 0.0 MB module with wasm-opt -Oz...
+  NetWasm: Optimized the module in 0.2s.
+  Hello -> /work/src/Hello/bin/Release/net10.0-netwasm/Hello.dll
+  Hello -> /work/src/Hello/publish/local/
++ ls -la publish/local
+total 600
+drwxrwxrwx 1 root root   4096 Dec  5 15:48 .
+drwxrwxrwx 1 root root   4096 Dec  5 15:48 ..
+-rwxrwxrwx 1 root root     80 Dec  5 15:48 Hello-component.conditional-suspending-2-i32-to-i32.wasm
+-rwxrwxrwx 1 root root  23884 Dec  5 15:48 Hello-component.core.wasm
+-rwxrwxrwx 1 root root    142 Dec  5 15:48 Hello-component.core2.wasm
+-rwxrwxrwx 1 root root     84 Dec  5 15:48 Hello-component.core3.wasm
+-rwxrwxrwx 1 root root     24 Dec  5 15:48 Hello-component.core4.wasm
+-rwxrwxrwx 1 root root 356953 Dec  5 15:48 Hello-component.js
+-rwxrwxrwx 1 root root  25665 Dec  5 15:48 Hello.wasm
+-rwxrwxrwx 1 root root   2867 Dec  5 15:48 Hello.wasm.adapter.mjs
+-rwxrwxrwx 1 root root   1944 Dec  5 15:48 Hello.wasm.type-symbols
+-rwxrwxrwx 1 root root   4213 Dec  5 15:48 deployment.json
+-rwxrwxrwx 1 root root 182156 Dec  5 15:48 netwasm.host.mjs

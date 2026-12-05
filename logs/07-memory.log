@@ -1,0 +1,42 @@
+########## NetWasmGarbageCollector=Compact
+-rwxrwxrwx 1 root root 43184 Dec  5 15:59 publish-Compact/CoreMem.wasm
+  [cs] start  (linear memory now 256 KiB)
+  [cs] throw round 1 caught=100000  (linear memory now 1344 KiB)
+  [cs] throw round 2 caught=100000  (linear memory now 1344 KiB)
+  [cs] throw round 3 caught=100000  (linear memory now 1344 KiB)
+  [cs] throw round 4 caught=100000  (linear memory now 1344 KiB)
+  [cs] throw round 5 caught=100000  (linear memory now 1344 KiB)
+  [cs] alloc round 1  (linear memory now 2368 KiB)
+  [cs] alloc round 2  (linear memory now 2368 KiB)
+  [cs] alloc round 3  (linear memory now 2368 KiB)
+  [cs] alloc round 4  (linear memory now 2368 KiB)
+  [cs] alloc round 5  (linear memory now 2368 KiB)
+  linear memory high-water: 2424832 bytes
+########## NetWasmGarbageCollector=NetWasm
+-rwxrwxrwx 1 root root 50065 Dec  5 15:59 publish-NetWasm/CoreMem.wasm
+  [cs] start  (linear memory now 256 KiB)
+  [cs] throw round 1 caught=100000  (linear memory now 7424 KiB)
+  [cs] throw round 2 caught=100000  (linear memory now 7424 KiB)
+  [cs] throw round 3 caught=100000  (linear memory now 7424 KiB)
+  [cs] throw round 4 caught=100000  (linear memory now 7424 KiB)
+  [cs] throw round 5 caught=100000  (linear memory now 7424 KiB)
+  [cs] alloc round 1  (linear memory now 7424 KiB)
+  [cs] alloc round 2  (linear memory now 7424 KiB)
+  [cs] alloc round 3  (linear memory now 7424 KiB)
+  [cs] alloc round 4  (linear memory now 7424 KiB)
+  [cs] alloc round 5  (linear memory now 7424 KiB)
+  linear memory high-water: 7602176 bytes
+########## NetWasmGarbageCollector=NetWasmGen
+-rwxrwxrwx 1 root root 56034 Dec  5 15:59 publish-NetWasmGen/CoreMem.wasm
+  [cs] start  (linear memory now 384 KiB)
+  [cs] throw round 1 caught=100000  (linear memory now 7616 KiB)
+  [cs] throw round 2 caught=100000  (linear memory now 7616 KiB)
+  [cs] throw round 3 caught=100000  (linear memory now 7616 KiB)
+  [cs] throw round 4 caught=100000  (linear memory now 7616 KiB)
+  [cs] throw round 5 caught=100000  (linear memory now 7616 KiB)
+  [cs] alloc round 1  (linear memory now 7616 KiB)
+  [cs] alloc round 2  (linear memory now 7616 KiB)
+  [cs] alloc round 3  (linear memory now 7616 KiB)
+  [cs] alloc round 4  (linear memory now 7616 KiB)
+  [cs] alloc round 5  (linear memory now 7616 KiB)
+  linear memory high-water: 7798784 bytes

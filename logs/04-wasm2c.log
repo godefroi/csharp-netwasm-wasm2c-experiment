@@ -1,0 +1,22 @@
+1.0.42 (git~1.0.42-42-g48c46a45)
+-rwxrwxrwx 1 root root 474871 Dec  5 15:51 corehello.c
+-rwxrwxrwx 1 root root   2044 Dec  5 15:51 corehello.h
+12130 corehello.c
+--- header: imports / exports / instance
+28:struct w2c_cm32p20x7Cexp0x3Ahello0x2Fhost0x4000x2E1;
+30:typedef struct w2c_corehello {
+31:  struct w2c_cm32p20x7Cexp0x3Ahello0x2Fhost0x4000x2E1* w2c_cm32p20x7Cexp0x3Ahello0x2Fhost0x4000x2E1_instance;
+32:  u32 w2c_g0;
+33:  wasm_rt_memory_t w2c_cm32p2_memory;
+34:  wasm_rt_funcref_table_t w2c_T0;
+35:} w2c_corehello;
+37:void wasm2c_corehello_instantiate(w2c_corehello*, struct w2c_cm32p20x7Cexp0x3Ahello0x2Fhost0x4000x2E1*);
+38:void wasm2c_corehello_free(w2c_corehello*);
+39:wasm_rt_func_type_t wasm2c_corehello_get_func_type(uint32_t param_count, uint32_t result_count, ...);
+50:void w2c_cm32p20x7Cexp0x3Ahello0x2Fhost0x4000x2E1_print(struct w2c_cm32p20x7Cexp0x3Ahello0x2Fhost0x4000x2E1*, u32, u32);
+51:void wasm_tailcall_w2c_cm32p20x7Cexp0x3Ahello0x2Fhost0x4000x2E1_print(void **instance_ptr, void *tail_call_stack, wasm_rt_tailcallee_t *next);
+54:u32 w2c_corehello_cm32p20x7C0x7Crun(w2c_corehello*);
+57:void w2c_corehello_cm32p20x7C0x7Crun_post(w2c_corehello*, u32);
+60:wasm_rt_memory_t* w2c_corehello_cm32p2_memory(w2c_corehello* instance);
+63:u32 w2c_corehello_cm32p2_realloc(w2c_corehello*, u32, u32, u32, u32);
+66:void w2c_corehello_cm32p2_initialize(w2c_corehello*);

@@ -1,0 +1,88 @@
+  NetWasm: Optimizing the 0.1 MB module with wasm-opt -O3...
+  NetWasm: Optimized the module in 0.2s.
+  CoreBench -> /work/src/CoreBench/bin/Release/net10.0-netwasm/CoreBench.dll
+  CoreBench -> /work/src/CoreBench/publish/
+-rwxrwxrwx 1 root root 47136 Dec  5 16:02 publish/CoreBench.wasm
+try_table: 12  v128: 74
+  (import "cm32p2|exp:bench/host@0.1" "now-us" (func (;0;) (type 10)))
+  (import "cm32p2|exp:bench/host@0.1" "print" (func (;1;) (type 3)))
+  (memory (;0;) 3 32768)
+  (export "cm32p2_memory" (memory 0))
+u64 w2c_cm32p20x7Cexp0x3Abench0x2Fhost0x4000x2E1_now0x2Dus(struct w2c_cm32p20x7Cexp0x3Abench0x2Fhost0x4000x2E1*);
+void wasm_tailcall_w2c_cm32p20x7Cexp0x3Abench0x2Fhost0x4000x2E1_now0x2Dus(void **instance_ptr, void *tail_call_stack, wasm_rt_tailcallee_t *next);
+void w2c_cm32p20x7Cexp0x3Abench0x2Fhost0x4000x2E1_print(struct w2c_cm32p20x7Cexp0x3Abench0x2Fhost0x4000x2E1*, u32, u32);
+void wasm_tailcall_w2c_cm32p20x7Cexp0x3Abench0x2Fhost0x4000x2E1_print(void **instance_ptr, void *tail_call_stack, wasm_rt_tailcallee_t *next);
+wasm_rt_try sites in C: 12
+11696:    var_L34: 
+11967:    var_L49: 
+11971:        if (!wasm_rt_try(var_T52_unwind_target)) {
+12432:      var_L76: 
+12436:          if (!wasm_rt_try(var_T79_unwind_target)) {
+12936:        var_L105: 
+13091:    if (!wasm_rt_try(var_T2_unwind_target)) {
+13162:        var_L16: 
+13478:        var_L30: 
+--
+18287:      var_L11: 
+18398:    var_L19: 
+18555:      if (!wasm_rt_try(var_T3_unwind_target)) {
+18639:      if (!wasm_rt_try(var_T3_unwind_target)) {
+18809:      if (!wasm_rt_try(var_T3_unwind_target)) {
+18904:      if (!wasm_rt_try(var_T3_unwind_target)) {
+19113:      if (!wasm_rt_try(var_T3_unwind_target)) {
+19299:      if (!wasm_rt_try(var_T3_unwind_target)) {
+19486:      if (!wasm_rt_try(var_T3_unwind_target)) {
+19928:        var_L19: 
+19968:      var_L22: 
+20009:      var_L25: 
+20110:      var_L28: 
+20227:    if (!wasm_rt_try(var_T2_unwind_target)) {
+21056:  var_L17: 
+21493:  var_L17: 
+21644:    if (!wasm_rt_try(var_T3_unwind_target)) {
+22311:        var_L20: 
+22472:            var_L36: 
+   text	   data	    bss	    dec	    hex	filename
+  85930	   1008	    528	  87466	  155aa	bench-guard
+ 127025	    944	    528	 128497	  1f5f1	bench-mcu
+ 122385	    944	    512	 123841	  1e3c1	bench-mcu-unchecked
+########## baseline
+  [c ] bits    result=2308984765 time_us=75953
+  [c ] bits    result=2308984765 time_us=73594
+  [c ] bits    result=2308984765 time_us=75871
+########## bench-guard
+  [cs] bits    result=2308984765 time_us=76627  (linear memory now 320 KiB)
+  [cs] throw   caught=100000 time_us=3296  (linear memory now 1344 KiB)
+  [cs] finally count=10000000 sink=-2014260032 time_us=46705  (linear memory now 1344 KiB)
+  linear memory high-water: 1376256 bytes
+  [cs] bits    result=2308984765 time_us=76379  (linear memory now 320 KiB)
+  [cs] throw   caught=100000 time_us=3133  (linear memory now 1344 KiB)
+  [cs] finally count=10000000 sink=-2014260032 time_us=52635  (linear memory now 1344 KiB)
+  linear memory high-water: 1376256 bytes
+  [cs] bits    result=2308984765 time_us=79979  (linear memory now 320 KiB)
+  [cs] throw   caught=100000 time_us=3330  (linear memory now 1344 KiB)
+  [cs] finally count=10000000 sink=-2014260032 time_us=46820  (linear memory now 1344 KiB)
+  linear memory high-water: 1376256 bytes
+########## bench-mcu
+  [cs] bits    result=2308984765 time_us=75520  (linear memory now 320 KiB)
+  TRAP: Call stack exhausted
+  (exit 2)
+  [cs] bits    result=2308984765 time_us=77076  (linear memory now 320 KiB)
+  TRAP: Call stack exhausted
+  (exit 2)
+  [cs] bits    result=2308984765 time_us=78657  (linear memory now 320 KiB)
+  TRAP: Call stack exhausted
+  (exit 2)
+########## bench-mcu-unchecked
+  [cs] bits    result=2308984765 time_us=76351  (linear memory now 320 KiB)
+  [cs] throw   caught=100000 time_us=4688  (linear memory now 1344 KiB)
+  [cs] finally count=10000000 sink=-2014260032 time_us=65645  (linear memory now 1344 KiB)
+  linear memory high-water: 1376256 bytes
+  [cs] bits    result=2308984765 time_us=79200  (linear memory now 320 KiB)
+  [cs] throw   caught=100000 time_us=4251  (linear memory now 1344 KiB)
+  [cs] finally count=10000000 sink=-2014260032 time_us=58925  (linear memory now 1344 KiB)
+  linear memory high-water: 1376256 bytes
+  [cs] bits    result=2308984765 time_us=75301  (linear memory now 320 KiB)
+  [cs] throw   caught=100000 time_us=4079  (linear memory now 1344 KiB)
+  [cs] finally count=10000000 sink=-2014260032 time_us=64674  (linear memory now 1344 KiB)
+  linear memory high-water: 1376256 bytes

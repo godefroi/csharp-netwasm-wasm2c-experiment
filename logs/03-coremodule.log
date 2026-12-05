@@ -1,0 +1,43 @@
+########## A: CoreModule, no world
+  Determining projects to restore...
+  Restored /work/src/CoreNoWorld/CoreNoWorld.csproj (in 358 ms).
+/root/.nuget/packages/netwasm.sdk/0.16.1/Sdk/NetWasm.Toolchain.targets(729,5): error NWSDK007: NetWasmWitPath must be an absolute path to the selected WIT package. [/work/src/CoreNoWorld/CoreNoWorld.csproj]
+########## B: CoreModule with a minimal world
+  NetWasm: Compiling CoreHello.dll for wasm32...
+  NetWasm Compiler version 0.16.1 (f4426b7c)
+  Copyright (C) 2026 Zion Sati. All rights reserved.
+  
+  NetWasm: Loading managed metadata... (0.0s elapsed)
+  NetWasm: Preparing the entry point... (0.2s elapsed)
+  NetWasm: Analyzing the reachable program... (0.3s elapsed)
+  NetWasm: Computing managed layouts... (0.4s elapsed)
+  NetWasm: Computing GC root maps... (0.4s elapsed)
+  NetWasm: Emitting WebAssembly... (0.4s elapsed)
+  NetWasm: Recording compiler metrics... (0.4s elapsed)
+  NetWasm: Validating WebAssembly... (0.4s elapsed)
+  NetWasm: Generating the interop manifest... (0.4s elapsed)
+  NetWasm: Finalizing compilation... (0.4s elapsed)
+  NetWasm: Managed compilation completed. (0.4s elapsed)
+  NetWasm: Wrote /work/src/CoreHello/bin/Release/net10.0-netwasm/CoreHello.core.wasm.
+  NetWasm: Optimizing the 0.0 MB module with wasm-opt -Oz...
+  NetWasm: Optimized the module in 0.1s.
+  CoreHello -> /work/src/CoreHello/bin/Release/net10.0-netwasm/CoreHello.dll
+  CoreHello -> /work/src/CoreHello/publish/
+total 20
+drwxrwxrwx 1 root root  4096 Dec  5 15:50 .
+drwxrwxrwx 1 root root  4096 Dec  5 15:50 ..
+-rwxrwxrwx 1 root root 20447 Dec  5 15:50 CoreHello.wasm
+== corehello-CoreHello: 20447 bytes
+   try_table    7
+   throw_ref    0
+   v128         4
+   memory.grow  1
+   imports:
+       (import "cm32p2|exp:hello/host@0.1" "print" (func (;0;) (type 2)))
+   memory/exports:
+       (memory (;0;) 3 32768)
+       (export "cm32p2||run" (func 77))
+       (export "cm32p2||run_post" (func 78))
+       (export "cm32p2_memory" (memory 0))
+       (export "cm32p2_realloc" (func 79))
+       (export "cm32p2_initialize" (func 80))

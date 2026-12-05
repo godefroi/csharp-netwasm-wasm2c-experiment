@@ -1,0 +1,53 @@
+wasm_rt_allocate_memory(&instance->w2c_cm32p2_memory, 3, 32768, 0, 65536)
+########## max 5 pages (320 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 8 pages (512 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 12 pages (768 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 16 pages (1024 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 19 pages (1216 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 20 pages (1280 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 21 pages (1344 KiB)
+  [cs] throw round 1 ok  (linear memory now 1344 KiB)
+  [cs] throw round 2 ok  (linear memory now 1344 KiB)
+  [cs] throw round 3 ok  (linear memory now 1344 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 22 pages (1408 KiB)
+  [cs] throw round 1 ok  (linear memory now 1344 KiB)
+  [cs] throw round 2 ok  (linear memory now 1344 KiB)
+  [cs] throw round 3 ok  (linear memory now 1344 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 36 pages (2304 KiB)
+  [cs] throw round 1 ok  (linear memory now 1344 KiB)
+  [cs] throw round 2 ok  (linear memory now 1344 KiB)
+  [cs] throw round 3 ok  (linear memory now 1344 KiB)
+  TRAP: Uncaught exception
+  (exit 2)
+########## max 37 pages (2368 KiB)
+  [cs] throw round 1 ok  (linear memory now 1344 KiB)
+  [cs] throw round 2 ok  (linear memory now 1344 KiB)
+  [cs] throw round 3 ok  (linear memory now 1344 KiB)
+  [cs] alloc round 1 ok  (linear memory now 2368 KiB)
+  [cs] alloc round 2 ok  (linear memory now 2368 KiB)
+  [cs] alloc round 3 ok  (linear memory now 2368 KiB)
+  linear memory high-water: 2424832 bytes
+########## max 38 pages (2432 KiB)
+  [cs] throw round 1 ok  (linear memory now 1344 KiB)
+  [cs] throw round 2 ok  (linear memory now 1344 KiB)
+  [cs] throw round 3 ok  (linear memory now 1344 KiB)
+  [cs] alloc round 1 ok  (linear memory now 2368 KiB)
+  [cs] alloc round 2 ok  (linear memory now 2368 KiB)
+  [cs] alloc round 3 ok  (linear memory now 2368 KiB)
+  linear memory high-water: 2424832 bytes

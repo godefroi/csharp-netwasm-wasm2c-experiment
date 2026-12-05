@@ -1,0 +1,49 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+########## guard: 
+   text	   data	    bss	    dec	    hex	filename
+  55226	   1016	    528	  56770	   ddc2	corehello-guard
+linear memory after instantiate: 196608 bytes
+[wasm] hello from C# via a plain core module
+[wasm] finally ran
+[wasm] caught exception, message length 4
+[wasm] loop result 0
+run() returned 42 in 3.5 ms
+linear memory after run: 327680 bytes
+linear memory after instantiate: 196608 bytes
+[wasm] hello from C# via a plain core module
+[wasm] finally ran
+[wasm] caught exception, message length 4
+[wasm] loop result 0
+run() returned 42 in 3.5 ms
+linear memory after run: 327680 bytes
+linear memory after instantiate: 196608 bytes
+[wasm] hello from C# via a plain core module
+[wasm] finally ran
+[wasm] caught exception, message length 4
+[wasm] loop result 0
+run() returned 42 in 3.5 ms
+linear memory after run: 327680 bytes
+########## mcu: -DWASM_RT_MEMCHECK_BOUNDS_CHECK=1 -DWASM_RT_USE_MMAP=0
+   text	   data	    bss	    dec	    hex	filename
+  69521	    952	    528	  71001	  11559	corehello-mcu
+linear memory after instantiate: 196608 bytes
+[wasm] hello from C# via a plain core module
+[wasm] finally ran
+[wasm] caught exception, message length 4
+[wasm] loop result 0
+run() returned 42 in 3.6 ms
+linear memory after run: 327680 bytes
+linear memory after instantiate: 196608 bytes
+[wasm] hello from C# via a plain core module
+[wasm] finally ran
+[wasm] caught exception, message length 4
+[wasm] loop result 0
+run() returned 42 in 3.6 ms
+linear memory after run: 327680 bytes
+linear memory after instantiate: 196608 bytes
+[wasm] hello from C# via a plain core module
+[wasm] finally ran
+[wasm] caught exception, message length 4
+[wasm] loop result 0
+run() returned 42 in 3.6 ms
+linear memory after run: 327680 bytes

@@ -1,0 +1,186 @@
++ cd /work/src/Hello/publish/local
+++ find /root/.nuget/packages -type f -name wasm-tools -perm -u+x
+++ head -1
++ WT=/root/.nuget/packages/netwasm.hosttools.linux-x64/0.16.1/tools/bin/wasm-tools
++ echo 'wasm-tools: /root/.nuget/packages/netwasm.hosttools.linux-x64/0.16.1/tools/bin/wasm-tools'
+wasm-tools: /root/.nuget/packages/netwasm.hosttools.linux-x64/0.16.1/tools/bin/wasm-tools
++ /root/.nuget/packages/netwasm.hosttools.linux-x64/0.16.1/tools/bin/wasm-tools --version
+wasm-tools 1.256.0 (114be5245 2026-08-10)
++ /root/.nuget/packages/netwasm.hosttools.linux-x64/0.16.1/tools/bin/wasm-tools component wit Hello.wasm
++ head -60
++ CORE=/work/src/Hello/bin/Release/net10.0-netwasm/Hello.core.wasm
+package root:component;
+
+world root {
+  import wasi:cli/environment@0.3.2;
+  import wasi:cli/types@0.3.2;
+  import wasi:cli/stdout@0.3.2;
+  import wasi:cli/stderr@0.3.2;
+
+  export wasi:cli/run@0.3.2;
+}
+package wasi:cli@0.3.2 {
+  interface environment {
+    get-environment: func() -> list<tuple<string, string>>;
+  }
+  interface types {
+    enum error-code {
+      io,
+      illegal-byte-sequence,
+      pipe,
+    }
+  }
+  interface stdout {
+    use types.{error-code};
+
+    write-via-stream: func(data: stream<u8>) -> future<result<_, error-code>>;
+  }
+  interface stderr {
+    use types.{error-code};
+
+    write-via-stream: func(data: stream<u8>) -> future<result<_, error-code>>;
+  }
+  interface run {
+    run: async func() -> result;
+  }
+}
++ ls -la /work/src/Hello/bin/Release/net10.0-netwasm/Hello.core.wasm
+-rwxrwxrwx 1 root root 34556 Dec  5 15:48 /work/src/Hello/bin/Release/net10.0-netwasm/Hello.core.wasm
++ /root/.nuget/packages/netwasm.hosttools.linux-x64/0.16.1/tools/bin/wasm-tools print /work/src/Hello/bin/Release/net10.0-netwasm/Hello.core.wasm
+--- opcode counts in Hello.core.wasm
++ echo '--- opcode counts in Hello.core.wasm'
++ for op in try_table throw_ref 'throw ' v128 i8x16 i32x4 'memory.grow' call_indirect
+++ grep -c -- try_table /work/logs/02-hello.core.wat
+try_table      8
++ printf '%-14s %s\n' try_table 8
++ for op in try_table throw_ref 'throw ' v128 i8x16 i32x4 'memory.grow' call_indirect
+++ grep -c -- throw_ref /work/logs/02-hello.core.wat
+throw_ref      0
++ printf '%-14s %s\n' throw_ref 0
++ for op in try_table throw_ref 'throw ' v128 i8x16 i32x4 'memory.grow' call_indirect
+++ grep -c -- 'throw ' /work/logs/02-hello.core.wat
+throw          7
++ printf '%-14s %s\n' 'throw ' 7
++ for op in try_table throw_ref 'throw ' v128 i8x16 i32x4 'memory.grow' call_indirect
+++ grep -c -- v128 /work/logs/02-hello.core.wat
+v128           108
++ printf '%-14s %s\n' v128 108
++ for op in try_table throw_ref 'throw ' v128 i8x16 i32x4 'memory.grow' call_indirect
+++ grep -c -- i8x16 /work/logs/02-hello.core.wat
++ printf '%-14s %s\n' i8x16 0
+i8x16          0
++ for op in try_table throw_ref 'throw ' v128 i8x16 i32x4 'memory.grow' call_indirect
+++ grep -c -- i32x4 /work/logs/02-hello.core.wat
+i32x4          2
++ printf '%-14s %s\n' i32x4 2
++ for op in try_table throw_ref 'throw ' v128 i8x16 i32x4 'memory.grow' call_indirect
+++ grep -c -- memory.grow /work/logs/02-hello.core.wat
+memory.grow    0
++ printf '%-14s %s\n' memory.grow 0
++ for op in try_table throw_ref 'throw ' v128 i8x16 i32x4 'memory.grow' call_indirect
+++ grep -c -- call_indirect /work/logs/02-hello.core.wat
++ printf '%-14s %s\n' call_indirect 0
+call_indirect  0
+--- imports
++ echo '--- imports'
++ grep '(import' /work/logs/02-hello.core.wat
+  (import "netwasm.runtime.v1" "initialize" (func $netwasm.runtime.v1.initialize (;0;) (type 0)))
+  (import "netwasm.runtime.v1" "allocate" (func $netwasm.runtime.v1.allocate (;1;) (type 1)))
+  (import "netwasm.runtime.v1" "collect" (func $netwasm.runtime.v1.collect (;2;) (type 2)))
+  (import "netwasm.runtime.v1" "register_types" (func $netwasm.runtime.v1.register_types (;3;) (type 3)))
+  (import "netwasm.runtime.v1" "register_static_root" (func $netwasm.runtime.v1.register_static_root (;4;) (type 3)))
+  (import "netwasm.runtime.v1" "root_frame_enter" (func $netwasm.runtime.v1.root_frame_enter (;5;) (type 4)))
+  (import "netwasm.runtime.v1" "root_frame_leave" (func $netwasm.runtime.v1.root_frame_leave (;6;) (type 3)))
+  (import "netwasm.runtime.v1" "value_frame_enter" (func $netwasm.runtime.v1.value_frame_enter (;7;) (type 5)))
+  (import "netwasm.runtime.v1" "value_frame_enter_mapped" (func $netwasm.runtime.v1.value_frame_enter_mapped (;8;) (type 6)))
+  (import "netwasm.runtime.v1" "value_frame_leave" (func $netwasm.runtime.v1.value_frame_leave (;9;) (type 3)))
+  (import "netwasm.runtime.v1" "value_frame_leave_mapped" (func $netwasm.runtime.v1.value_frame_leave_mapped (;10;) (type 3)))
+  (import "netwasm.runtime.v1" "begin_throw" (func $netwasm.runtime.v1.begin_throw (;11;) (type 7)))
+  (import "netwasm.runtime.v1" "begin_rethrow" (func $netwasm.runtime.v1.begin_rethrow (;12;) (type 7)))
+  (import "netwasm.runtime.v1" "allocate_reference_array" (func $netwasm.runtime.v1.allocate_reference_array (;13;) (type 8)))
+  (import "netwasm.runtime.v1" "allocate_string" (func $netwasm.runtime.v1.allocate_string (;14;) (type 8)))
+  (import "netwasm.runtime.v1" "report_unobserved_task_exception" (func $netwasm.runtime.v1.report_unobserved_task_exception (;15;) (type 2)))
+  (import "netwasm.runtime.v1" "is_assignable" (func $netwasm.runtime.v1.is_assignable (;16;) (type 9)))
+  (import "netwasm.runtime.v1" "end_catch" (func $netwasm.runtime.v1.end_catch (;17;) (type 2)))
+  (import "netwasm.runtime.v1" "exception_frame_enter" (func $netwasm.runtime.v1.exception_frame_enter (;18;) (type 10)))
+  (import "netwasm.runtime.v1" "exception_frame_leave" (func $netwasm.runtime.v1.exception_frame_leave (;19;) (type 11)))
+  (import "netwasm.runtime.v1" "exception_frame_unwind" (func $netwasm.runtime.v1.exception_frame_unwind (;20;) (type 11)))
+  (import "netwasm.runtime.v1" "exception_frame_target_clause" (func $netwasm.runtime.v1.exception_frame_target_clause (;21;) (type 12)))
+  (import "netwasm.runtime.v1" "type_base_id" (func $netwasm.runtime.v1.type_base_id (;22;) (type 12)))
+  (import "netwasm.runtime.v1" "allocate_value_array" (func $netwasm.runtime.v1.allocate_value_array (;23;) (type 13)))
+  (import "netwasm.runtime.v1" "allocate_rectangular_array" (func $netwasm.runtime.v1.allocate_rectangular_array (;24;) (type 14)))
+  (import "netwasm.runtime.v1" "allocate_bounded_rectangular_array" (func $netwasm.runtime.v1.allocate_bounded_rectangular_array (;25;) (type 14)))
+  (import "netwasm.runtime.v1" "array_rank" (func $netwasm.runtime.v1.array_rank (;26;) (type 15)))
+  (import "netwasm.runtime.v1" "array_get_length" (func $netwasm.runtime.v1.array_get_length (;27;) (type 9)))
+  (import "netwasm.runtime.v1" "array_get_lower_bound" (func $netwasm.runtime.v1.array_get_lower_bound (;28;) (type 9)))
+  (import "netwasm.runtime.v1" "array_get_value" (func $netwasm.runtime.v1.array_get_value (;29;) (type 16)))
+  (import "netwasm.runtime.v1" "array_copy" (func $netwasm.runtime.v1.array_copy (;30;) (type 17)))
+  (import "netwasm.runtime.v1" "array_clear" (func $netwasm.runtime.v1.array_clear (;31;) (type 18)))
+  (import "netwasm.runtime.v1" "array_clone" (func $netwasm.runtime.v1.array_clone (;32;) (type 19)))
+  (import "netwasm.runtime.v1" "exception_frame_set_environment" (func $netwasm.runtime.v1.exception_frame_set_environment (;33;) (type 20)))
+  (import "netwasm.runtime.v1" "get_type_object" (func $netwasm.runtime.v1.get_type_object (;34;) (type 21)))
+  (import "netwasm.runtime.v1" "handle_new" (func $netwasm.runtime.v1.handle_new (;35;) (type 15)))
+  (import "netwasm.runtime.v1" "handle_get" (func $netwasm.runtime.v1.handle_get (;36;) (type 22)))
+  (import "netwasm.runtime.v1" "handle_release" (func $netwasm.runtime.v1.handle_release (;37;) (type 11)))
+  (import "netwasm.runtime.v1" "weak_handle_new" (func $netwasm.runtime.v1.weak_handle_new (;38;) (type 9)))
+  (import "netwasm.runtime.v1" "weak_handle_get" (func $netwasm.runtime.v1.weak_handle_get (;39;) (type 22)))
+  (import "netwasm.runtime.v1" "weak_handle_set" (func $netwasm.runtime.v1.weak_handle_set (;40;) (type 23)))
+  (import "netwasm.runtime.v1" "weak_handle_release" (func $netwasm.runtime.v1.weak_handle_release (;41;) (type 11)))
+  (import "netwasm.runtime.v1" "gc_handle_new" (func $netwasm.runtime.v1.gc_handle_new (;42;) (type 9)))
+  (import "netwasm.runtime.v1" "gc_handle_get" (func $netwasm.runtime.v1.gc_handle_get (;43;) (type 22)))
+  (import "netwasm.runtime.v1" "gc_handle_address" (func $netwasm.runtime.v1.gc_handle_address (;44;) (type 4)))
+  (import "netwasm.runtime.v1" "gc_handle_set" (func $netwasm.runtime.v1.gc_handle_set (;45;) (type 23)))
+  (import "netwasm.runtime.v1" "gc_handle_release" (func $netwasm.runtime.v1.gc_handle_release (;46;) (type 11)))
+  (import "netwasm.runtime.v1" "gc_get_metric" (func $netwasm.runtime.v1.gc_get_metric (;47;) (type 24)))
+  (import "netwasm.runtime.v1" "gc_metric_is_supported" (func $netwasm.runtime.v1.gc_metric_is_supported (;48;) (type 12)))
+  (import "netwasm.runtime.v1" "object_identity_hash" (func $netwasm.runtime.v1.object_identity_hash (;49;) (type 15)))
+  (import "netwasm.runtime.v1" "boxed_value_clone" (func $netwasm.runtime.v1.boxed_value_clone (;50;) (type 25)))
+  (import "netwasm.runtime.v1" "runtime_helpers_equals" (func $netwasm.runtime.v1.runtime_helpers_equals (;51;) (type 26)))
+  (import "netwasm.runtime.v1" "native_alloc" (func $netwasm.runtime.v1.native_alloc (;52;) (type 27)))
+  (import "netwasm.runtime.v1" "native_realloc" (func $netwasm.runtime.v1.native_realloc (;53;) (type 28)))
+  (import "netwasm.runtime.v1" "native_free" (func $netwasm.runtime.v1.native_free (;54;) (type 29)))
+  (import "netwasm.runtime.v1" "native_aligned_alloc" (func $netwasm.runtime.v1.native_aligned_alloc (;55;) (type 28)))
+  (import "netwasm.runtime.v1" "native_aligned_realloc" (func $netwasm.runtime.v1.native_aligned_realloc (;56;) (type 30)))
+  (import "netwasm.runtime.v1" "native_aligned_free" (func $netwasm.runtime.v1.native_aligned_free (;57;) (type 29)))
+  (import "netwasm.runtime.v1" "component_realloc" (func $netwasm.runtime.v1.component_realloc (;58;) (type 31)))
+  (import "netwasm.runtime.v1" "component_free" (func $netwasm.runtime.v1.component_free (;59;) (type 3)))
+  (import "netwasm.runtime.v1" "register_type_objects" (func $netwasm.runtime.v1.register_type_objects (;60;) (type 0)))
+  (import "netwasm.runtime.v1" "type_object_cache_address" (func $netwasm.runtime.v1.type_object_cache_address (;61;) (type 32)))
+  (import "netwasm.runtime.v1" "object_contains_references" (func $netwasm.runtime.v1.object_contains_references (;62;) (type 15)))
+  (import "netwasm.runtime.v1" "report_unhandled_exception" (func $netwasm.runtime.v1.report_unhandled_exception (;63;) (type 2)))
+  (import "netwasm.runtime.v1" "allocate_object" (func $netwasm.runtime.v1.allocate_object (;64;) (type 33)))
+  (import "netwasm.runtime.v1" "allocation_run" (func $netwasm.runtime.v1.allocation_run (;65;) (type 34)))
+  (import "netwasm.runtime.v1" "allocation_slot" (func $netwasm.runtime.v1.allocation_slot (;66;) (type 35)))
+  (import "netwasm.runtime.v1" "allocation_runs_enabled" (func $netwasm.runtime.v1.allocation_runs_enabled (;67;) (type 36)))
+  (import "netwasm.runtime.v1" "allocate_object_fallback" (func $netwasm.runtime.v1.allocate_object_fallback (;68;) (type 1)))
+  (import "netwasm.runtime.v1" "type_is_assignable" (func $netwasm.runtime.v1.type_is_assignable (;69;) (type 37)))
+  (import "netwasm.runtime.v1" "frame_mark_root" (func $netwasm.runtime.v1.frame_mark_root (;70;) (type 32)))
+  (import "netwasm.runtime.v1" "frame_mark_value_cursor" (func $netwasm.runtime.v1.frame_mark_value_cursor (;71;) (type 32)))
+  (import "netwasm.runtime.v1" "frame_mark_stack_trace" (func $netwasm.runtime.v1.frame_mark_stack_trace (;72;) (type 36)))
+  (import "netwasm.runtime.v1" "frame_marks_rewind" (func $netwasm.runtime.v1.frame_marks_rewind (;73;) (type 38)))
+  (import "netwasm.runtime.v1" "frames_unwind" (func $netwasm.runtime.v1.frames_unwind (;74;) (type 39)))
+  (import "netwasm.runtime.v1" "exception_cell_enter" (func $netwasm.runtime.v1.exception_cell_enter (;75;) (type 40)))
+  (import "netwasm.runtime.v1" "exception_cell_leave" (func $netwasm.runtime.v1.exception_cell_leave (;76;) (type 3)))
+  (import "netwasm.runtime.v1" "exception_filter_frames_live" (func $netwasm.runtime.v1.exception_filter_frames_live (;77;) (type 36)))
+  (import "netwasm.runtime.v1" "exception_catch_select" (func $netwasm.runtime.v1.exception_catch_select (;78;) (type 41)))
+  (import "$root" "[thread-yield]" (func $"$root.[thread-yield]" (;79;) (type 36)))
+  (import "$root" "[waitable-join]" (func $"$root.[waitable-join]" (;80;) (type 42)))
+  (import "$root" "[waitable-set-new]" (func $"$root.[waitable-set-new]" (;81;) (type 36)))
+  (import "$root" "[waitable-set-wait]" (func $"$root.[waitable-set-wait]" (;82;) (type 43)))
+  (import "wasi:cli/stdout@0.3.2" "[async-lower][future-read-1]write-via-stream" (func $"wasi:cli/stdout@0.3.2.[async-lower][future-read-1]write-via-stream" (;83;) (type 43)))
+  (import "wasi:cli/stdout@0.3.2" "[async-lower][stream-write-0]write-via-stream" (func $"wasi:cli/stdout@0.3.2.[async-lower][stream-write-0]write-via-stream" (;84;) (type 44)))
+  (import "wasi:cli/stdout@0.3.2" "[future-drop-readable-1]write-via-stream" (func $"wasi:cli/stdout@0.3.2.[future-drop-readable-1]write-via-stream" (;85;) (type 11)))
+  (import "wasi:cli/stdout@0.3.2" "[stream-drop-writable-0]write-via-stream" (func $"wasi:cli/stdout@0.3.2.[stream-drop-writable-0]write-via-stream" (;86;) (type 11)))
+  (import "wasi:cli/stdout@0.3.2" "[stream-new-0]write-via-stream" (func $"wasi:cli/stdout@0.3.2.[stream-new-0]write-via-stream" (;87;) (type 45)))
+  (import "cm32p2|wasi:cli/stdout@0.3" "write-via-stream" (func $cm32p2|wasi:cli/stdout@0.3.write-via-stream (;88;) (type 12)))
+  (import "netwasm.runtime.v1" "memory" (memory (;0;) 1))
++ echo '--- memory / exports'
+--- memory / exports
++ grep -E '\((memory|export)' /work/logs/02-hello.core.wat
+  (import "netwasm.runtime.v1" "memory" (memory (;0;) 1))
+  (export "run" (func $netwasm.entry))
+  (export "netwasm.filter" (func $netwasm.filter))
+  (export "netwasm.finalize" (func $netwasm.finalize))
+  (export "cm32p2_memory" (memory 0))
+  (export "cm32p2_realloc" (func $component.realloc))
+  (export "cm32p2_initialize" (func $component.initialize))
